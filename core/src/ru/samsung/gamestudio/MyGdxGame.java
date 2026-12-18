@@ -16,7 +16,7 @@ public class MyGdxGame extends Game {
 	public OrthographicCamera camera;
 	public RestartScreen restartScreen;
 
-	GameScreen gameScreen;
+	public GameScreen gameScreen;
 
 	@Override
 	public void create() {

@@ -49,4 +49,11 @@ public class Hero {
             frame.dispose();
         }
     }
+
+    public void reset() {
+        this.y = Config.SCR_HEIGHT / 2f;
+        this.velocityY = 0;
+        this.stateTime = 0;
+        bounds.setPosition(x + 150, y + 150);
+    }
 }

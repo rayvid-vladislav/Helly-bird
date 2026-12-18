@@ -31,7 +31,8 @@ public class GameScreen implements Screen {
     @Override
     public void show() {
         gamePoints = 0;
-
+        hero.reset();
+        initTubes();
     }
     @Override
     public void render(float delta) {
@@ -42,12 +43,8 @@ public class GameScreen implements Screen {
             hero.fly();
             System.out.println("Just touched");
         }
-        if (isGameOver()) {
-            myGdxGame.restartScreen.gamePoints = gamePoints;
-            myGdxGame.setScreen(myGdxGame.restartScreen);
-        }
         for(Tube tube : tubes){
-            if (!isGameOver() && tube.needAddPoint(hero)) {
+            if (tube.needAddPoint(hero)) {
                 gamePoints += 1;
                 System.out.println(gamePoints);
                 tube.setPointReceived();
@@ -77,7 +74,9 @@ public class GameScreen implements Screen {
             shapeRenderer.end();
         }
         if (isGameOver()) {
+            myGdxGame.restartScreen.gamePoints = gamePoints;
             myGdxGame.setScreen(myGdxGame.restartScreen);
+            return;
         }
     }
     public boolean isGameOver(){
@@ -122,6 +121,7 @@ public class GameScreen implements Screen {
         }
         pointCounter.dispose();
         movingBackground.dispose();
+        shapeRenderer.dispose();
     }
     public void initTubes() {
         tubes = new Tube[tubeCount];

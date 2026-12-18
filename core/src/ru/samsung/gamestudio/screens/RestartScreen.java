@@ -1,8 +1,11 @@
 package ru.samsung.gamestudio.screens;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.ScreenUtils;
 
+import ru.samsung.gamestudio.Config;
 import ru.samsung.gamestudio.MyGdxGame;
 import ru.samsung.gamestudio.objects.MovingBackground;
 import ru.samsung.gamestudio.utils.PointCounter;
@@ -18,6 +21,7 @@ public class RestartScreen implements Screen {
         this.myGdxGame = myGdxGame;
         background = new MovingBackground("Background.jpg");
         buttonRestart = new TextButton(100, 300, "Restart");
+        pointCounter = new PointCounter(Config.SCR_WIDTH - Config.POINT_COUNTER_MARGIN_RIGHT, Config.SCR_HEIGHT - Config.POINT_COUNTER_MARGIN_TOP);
     }
     @Override
     public void show() {
@@ -26,12 +30,18 @@ public class RestartScreen implements Screen {
 
     @Override
     public void render(float delta) {
-        ScreenUtils.clear(1, 0, 0, 1);
+        ScreenUtils.clear(0, 0, 0, 1);
         myGdxGame.camera.update();
+        Vector3 touch = myGdxGame.camera.unproject(new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0));
+        if(Gdx.input.justTouched() && buttonRestart.isHit((int)touch.x, (int)touch.y)){
+            myGdxGame.setScreen(myGdxGame.gameScreen);
+            return;
+        }
         myGdxGame.batch.setProjectionMatrix(myGdxGame.camera.combined);
         myGdxGame.batch.begin();
         background.draw(myGdxGame.batch);
         buttonRestart.draw(myGdxGame.batch);
+        pointCounter.draw(myGdxGame.batch, gamePoints);
         myGdxGame.batch.end();
     }
 
@@ -57,6 +67,8 @@ public class RestartScreen implements Screen {
 
     @Override
     public void dispose() {
-
+        buttonRestart.dispose();
+        pointCounter.dispose();
+        background.dispose();
     }
 }
